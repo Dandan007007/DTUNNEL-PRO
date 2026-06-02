@@ -1,264 +1,194 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DTunnel VIP - Painel de Gestão Global</title>
-    <style>
-        :root {
-            --primary: #00f2ff;
-            --secondary: #7000ff;
-            --bg: #05070a;
-            --card: #11141d;
-            --text: #ffffff;
-            --green: #00ff88;
-            --vivo: #660099;
-            --claro: #ee0000;
-            --tim: #003399;
+    <title>Evolution Origin - Sistema Completo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#16213e',
+                        secondary: '#0f3460',
+                        accent: '#e94560',
+                        dark: '#1a1a2e',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
         }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            padding: 20px;
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .bg-glow { background: radial-gradient(circle at top, rgba(233, 69, 96, 0.15), transparent 70%); }
+            .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+            .scrollbar-hide::-webkit-scrollbar { display: none; }
+            .pagina { display: none; }
+            .pagina.ativa { display: flex; }
         }
-
-        .container { max-width: 1100px; margin: 0 auto; }
-
-        header {
-            text-align: center;
-            padding: 40px 0;
-            border-bottom: 1px solid #1e293b;
-            margin-bottom: 30px;
-        }
-
-        .logo {
-            font-size: 2.5rem;
-            font-weight: 900;
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background: var(--card);
-            border-radius: 15px;
-            padding: 20px;
-            border: 1px solid #1e293b;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
-        }
-
-        .card h2 {
-            font-size: 1.1rem;
-            color: var(--primary);
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        textarea {
-            width: 100%;
-            height: 120px;
-            background: #000;
-            border: 1px solid #2d3748;
-            border-radius: 8px;
-            padding: 12px;
-            color: var(--green);
-            font-family: 'Consolas', monospace;
-            font-size: 13px;
-            margin-bottom: 15px;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: none;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-decoration: none;
-        }
-
-        .btn-copy { background: #2d3748; color: white; }
-        .btn-copy:hover { background: var(--primary); color: #000; }
-
-        .btn-buy { background: var(--green); color: #000; margin-top: 10px; }
-        .btn-wa { background: #25d366; color: white; margin-top: 10px; }
-        
-        /* Botões de Download */
-        .btn-dl { margin-bottom: 10px; color: white; }
-        .btn-vivo { background: var(--vivo); }
-        .btn-claro { background: var(--claro); }
-        .btn-tim { background: var(--tim); }
-
-        .status {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.7rem;
-            background: rgba(0, 255, 136, 0.1);
-            color: var(--green);
-            border: 1px solid var(--green);
-            margin-bottom: 10px;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px;
-            background: #000;
-            border: 1px solid #2d3748;
-            border-radius: 8px;
-            color: white;
-            margin-bottom: 10px;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 50px;
-            color: #4a5568;
-            font-size: 0.8rem;
-        }
-
-        .full-width { grid-column: 1 / -1; }
     </style>
 </head>
-<body>
+<body class="bg-dark text-gray-200 font-sans min-h-screen overflow-hidden">
 
-<div class="container">
-    <header>
-        <div class="logo">DTunnel Pro Global</div>
-        <p>Painel de Configurações Original e Vendas</p>
-    </header>
-
-    <div class="grid">
-        
-        <div class="card full-width">
-            <div class="status">● NOVIDADE</div>
-            <h2>📦 BAIXAR CONFIGURAÇÕES PRONTAS (APP)</h2>
-            <p style="font-size: 0.8rem; color: #a0aec0; margin-bottom: 15px;">Baixe o arquivo e importe diretamente no seu app DTunnel:</p>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
-                <button class="btn btn-dl btn-vivo" onclick="downloadConfig('VIVO_VIP.json', 'vivo')">Download VIVO</button>
-                <button class="btn btn-dl btn-claro" onclick="downloadConfig('CLARO_VIP.json', 'claro')">Download CLARO</button>
-                <button class="btn btn-dl btn-tim" onclick="downloadConfig('TIM_VIP.json', 'tim')">Download TIM</button>
+    <!-- ===================== TELA DE LOGIN ===================== -->
+    <div id="paginaLogin" class="pagina ativa w-full min-h-screen flex items-center justify-center bg-glow">
+        <div class="w-full max-w-md p-6">
+            <div class="text-center mb-8">
+                <h1 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-accent mb-2">Evolution Origin</h1>
+                <p class="text-gray-400">Painel de Controle • Acesso Exclusivo</p>
             </div>
-        </div>
-
-        <div class="card full-width">
-            <div class="status">● SERVIDORES ATIVOS</div>
-            <h2>📄 CONFIGURAÇÃO GLOBAL (JSON)</h2>
-            <textarea id="jsonConfig">
-{
-  "Version": "2.0",
-  "UrlUpdate": "https://seu-site.github.io/update.json",
-  "Servers": [
-    {"Name": "🇧🇷 BR-VIP-01", "Host": "br1.servidor.com", "Port": "80"},
-    {"Name": "🇧🇷 BR-VIP-02", "Host": "br2.servidor.com", "Port": "80"}
-  ],
-  "Networks": [
-    {"Name": "VIVO CLOUD", "Payload": "GET / HTTP/1.1[crlf]Host: portal.vivo.com.br[crlf]", "SNI": "portal.vivo.com.br"}
-  ]
-}</textarea>
-            <button class="btn btn-copy" onclick="copy('jsonConfig')">Copiar Configuração Completa</button>
-        </div>
-
-        <div class="card">
-            <h2>🚀 PAYLOADS ATUALIZADAS</h2>
-            <textarea id="payloadText">GET / HTTP/1.1[crlf]Host: m.claro.com.br[crlf]Connection: Keep-Alive[crlf][crlf]</textarea>
-            <button class="btn btn-copy" onclick="copy('payloadText')">Copiar Payload</button>
-        </div>
-
-        <div class="card">
-            <h2>🔑 SNI / BUG HOST</h2>
-            <textarea id="sniText">m.claro.com.br
-portal.vivo.com.br
-edge.microsoft.com</textarea>
-            <button class="btn btn-copy" onclick="copy('sniText')">Copiar SNI</button>
-        </div>
-
-        <div class="card">
-            <h2>💳 RENOVAR ACESSO</h2>
-            <input type="text" placeholder="Nome de Usuário">
-            <button class="btn btn-buy" onclick="alert('Gerando QR Code PIX...')">Gerar Pagamento PIX</button>
-            <a href="https://wa.me/5511999999999" class="btn btn-wa" target="_blank">Suporte via WhatsApp</a>
-        </div>
-
-        <div class="card">
-            <h2>📊 STATUS DO SISTEMA</h2>
-            <div style="font-size: 0.9rem;">
-                <p>Latência: <span style="color: var(--green);">25ms</span></p>
-                <p>Uptime: <span style="color: var(--green);">99.9%</span></p>
-                <p>Carga: <span style="color: orange;">Baixa</span></p>
+            <div class="bg-primary/60 backdrop-blur-md p-8 rounded-2xl shadow-2xl border border-secondary/50">
+                <div id="erroLogin" class="hidden mb-4 p-3 bg-red-500/20 border border-red-500/30 rounded-lg text-red-400 text-sm text-center">
+                    ❌ Usuário ou senha incorretos!
+                </div>
+                <form id="formLogin">
+                    <div class="mb-5">
+                        <label class="block text-sm font-medium mb-2 text-gray-300">Usuário</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><i class="fa fa-user"></i></span>
+                            <input type="text" id="usuario" class="w-full bg-secondary/40 border border-secondary/60 rounded-lg py-3 px-10 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all" placeholder="Digite seu usuário" required>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2 text-gray-300">Senha</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><i class="fa fa-lock"></i></span>
+                            <input type="password" id="senha" class="w-full bg-secondary/40 border border-secondary/60 rounded-lg py-3 px-10 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all" placeholder="Digite sua senha" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-accent hover:bg-accent/90 text-white font-semibold py-3 rounded-lg transition-all transform hover:scale-[0.98] shadow-lg hover:shadow-accent/20">
+                        🚀 ENTRAR NO SISTEMA
+                    </button>
+                </form>
             </div>
-            <hr style="border: 0; border-top: 1px solid #2d3748; margin: 15px 0;">
-            <p style="font-size: 0.7rem; color: #718096;">Última atualização: hoje às 08:45</p>
+            <div class="text-center mt-6 text-xs text-gray-500">© 2026 Evolution Origin • Todos os direitos reservados</div>
         </div>
-
     </div>
 
-    <footer>
-        &copy; 2026 DTunnel Global - Sistema de Revenda Oficial<br>
-        Criado para alta performance em redes móveis.
-    </footer>
-</div>
+    <!-- ===================== PAINEL PRINCIPAL ===================== -->
+    <div id="paginaPainel" class="pagina w-full min-h-screen flex">
+        <!-- Menu Lateral -->
+        <aside class="w-64 bg-primary/80 backdrop-blur-md border-r border-secondary/50 h-screen fixed left-0 top-0 shadow-2xl z-50">
+            <div class="p-4 border-b border-secondary/50 text-center">
+                <h1 class="text-xl font-bold text-accent">Evolution Origin</h1>
+                <span class="text-xs text-gray-400">Painel de Revenda</span>
+            </div>
+            <nav class="mt-6 px-2 h-[calc(100vh-80px)] overflow-y-auto scrollbar-hide">
+                <ul class="space-y-1">
+                    <li><button onclick="irPara('dashboard')" class="w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg bg-accent/20 text-white font-medium"><i class="fa fa-tachometer w-5 text-center"></i><span>Dashboard</span></button></li>
+                    <li><button onclick="irPara('pedidos')" class="w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-secondary/40 transition-all"><i class="fa fa-shopping-cart w-5 text-center"></i><span>Pedidos</span></button></li>
+                    <li><button onclick="irPara('servicos')" class="w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-secondary/40 transition-all"><i class="fa fa-cube w-5 text-center"></i><span>Serviços</span></button></li>
+                    <li><button onclick="irPara('clientes')" class="w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-secondary/40 transition-all"><i class="fa fa-users w-5 text-center"></i><span>Clientes</span></button></li>
+                    <li><button onclick="irPara('recargas')" class="w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-secondary/40 transition-all"><i class="fa fa-credit-card w-5 text-center"></i><span>Recargas</span></button></li>
+                    <li><button onclick="irPara('transacoes')" class="w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-secondary/40 transition-all"><i class="fa fa-history w-5 text-center"></i><span>Transações</span></button></li>
+                    <li class="pt-4 mt-4 border-t border-secondary/50"><button onclick="irPara('cadastrar')" class="w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-secondary/40 transition-all"><i class="fa fa-user-plus w-5 text-center text-green-400"></i><span>Cadastrar Revendedores</span></button></li>
+                    <li><button onclick="irPara('config')" class="w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-secondary/40 transition-all"><i class="fa fa-cog w-5 text-center"></i><span>Configurações</span></button></li>
+                    <li class="pt-4 mt-4 border-t border-secondary/50"><button onclick="sair()" class="w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-red-500/20 text-red-400 hover:text-red-300 transition-all"><i class="fa fa-sign-out w-5 text-center"></i><span>Sair do Sistema</span></button></li>
+                </ul>
+            </nav>
+        </aside>
 
-<script>
-    // Função para Copiar Texto
-    function copy(id) {
-        const area = document.getElementById(id);
-        area.select();
-        document.execCommand('copy');
-        const btn = event.target;
-        const originalText = btn.innerText;
-        btn.innerText = "✓ COPIADO!";
-        btn.style.background = "#00ff88";
-        btn.style.color = "#000";
-        setTimeout(() => {
-            btn.innerText = originalText;
-            btn.style.background = "";
-            btn.style.color = "";
-        }, 2000);
-    }
+        <!-- Conteúdo -->
+        <main class="ml-64 flex-1 p-6">
+            <!-- DASHBOARD -->
+            <div id="pagDashboard" class="conteudo ativo">
+                <div class="flex justify-between items-center mb-8 bg-primary/40 p-4 rounded-xl shadow-lg border border-secondary/30">
+                    <div><h2 class="text-xl font-semibold">Bem-vindo de volta!</h2><p class="text-gray-400 text-sm">Administrador • Evolution Origin</p></div>
+                    <div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-accent/20 flex items-center justify-center text-accent font-bold">ADM</div><span class="font-medium">Você está logado</span></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-primary/50 p-6 rounded-xl border border-secondary/30 hover:border-accent/40 transition-all"><p class="text-gray-400 text-sm mb-1">Saldo Total</p><h3 class="text-2xl font-bold text-white">R$ 8.450,00</h3><div class="mt-3 text-green-400 text-sm"><i class="fa fa-arrow-up"></i> +15% no mês</div></div>
+                    <div class="bg-primary/50 p-6 rounded-xl border border-secondary/30 hover:border-blue-400/40 transition-all"><p class="text-gray-400 text-sm mb-1">Pedidos Realizados</p><h3 class="text-2xl font-bold text-white">1.287</h3><div class="mt-3 text-green-400 text-sm"><i class="fa fa-arrow-up"></i> +8% no mês</div></div>
+                    <div class="bg-primary/50 p-6 rounded-xl border border-secondary/30 hover:border-purple-400/40 transition-all"><p class="text-gray-400 text-sm mb-1">Revendedores Ativos</p><h3 class="text-2xl font-bold text-white">36</h3><div class="mt-3 text-green-400 text-sm"><i class="fa fa-arrow-up"></i> +4 novos hoje</div></div>
+                    <div class="bg-primary/50 p-6 rounded-xl border border-secondary/30 hover:border-yellow-400/40 transition-all"><p class="text-gray-400 text-sm mb-1">Serviços Disponíveis</p><h3 class="text-2xl font-bold text-white">98</h3><div class="mt-3 text-green-400 text-sm"><i class="fa fa-check"></i> 100% Online</div></div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-primary/40 p-6 rounded-xl border border-secondary/30"><h3 class="font-semibold text-lg mb-4">Últimos Pedidos</h3><div class="space-y-3"><div class="p-3 bg-secondary/20 rounded-lg flex justify-between items-center"><span>Pedido #5896</span><span class="text-green-400 text-sm">Concluído</span></div><div class="p-3 bg-secondary/20 rounded-lg flex justify-between items-center"><span>Pedido #5895</span><span class="text-yellow-400 text-sm">Processando</span></div><div class="p-3 bg-secondary/20 rounded-lg flex justify-between items-center"><span>Pedido #5894</span><span class="text-green-400 text-sm">Concluído</span></div></div></div>
+                    <div class="bg-primary/40 p-6 rounded-xl border border-secondary/30"><h3 class="font-semibold text-lg mb-4">Movimentações</h3><div class="space-y-3"><div class="p-3 bg-secondary/20 rounded-lg flex justify-between items-center"><span>Recarga de Saldo</span><span class="text-green-400">+ R$ 500,00</span></div><div class="p-3 bg-secondary/20 rounded-lg flex justify-between items-center"><span>Pagamento Servidor</span><span class="text-red-400">- R$ 250,00</span></div><div class="p-3 bg-secondary/20 rounded-lg flex justify-between items-center"><span>Taxas do Sistema</span><span class="text-green-400">+ R$ 120,00</span></div></div></div>
+                </div>
+            </div>
 
-    // Função para Gerar e Baixar arquivo de Configuração
-    function downloadConfig(filename, operadora) {
-        let configData = "";
-        
-        // Dados configurados (Altere para o seu servidor real)
-        const serverIP = "br1.servidor.com"; 
+            <!-- CADASTRO DE REVENDEDORES -->
+            <div id="pagCadastrar" class="conteudo hidden">
+                <div class="max-w-2xl mx-auto bg-primary/40 p-8 rounded-xl shadow-lg border border-secondary/30">
+                    <h2 class="text-2xl font-bold mb-6 text-center text-accent">Cadastrar Novo Revendedor</h2>
+                    <form id="formCadastro">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div><label class="block text-sm mb-2">Nome / Loja</label><input type="text" class="w-full bg-secondary/40 border border-secondary/60 rounded-lg p-3 focus:border-accent" placeholder="Ex: Loja Tech" required></div>
+                            <div><label class="block text-sm mb-2">E-mail</label><input type="email" class="w-full bg-secondary/40 border border-secondary/60 rounded-lg p-3 focus:border-accent" placeholder="contato@loja.com" required></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div><label class="block text-sm mb-2">Usuário de Acesso</label><input type="text" class="w-full bg-secondary/40 border border-secondary/60 rounded-lg p-3 focus:border-accent" placeholder="usuario123" required></div>
+                            <div><label class="block text-sm mb-2">Senha de Acesso</label><input type="text" class="w-full bg-secondary/40 border border-secondary/60 rounded-lg p-3 focus:border-accent" placeholder="senha123" required></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div><label class="block text-sm mb-2">Saldo Inicial (R$)</label><input type="number" value="0" step="0.01" class="w-full bg-secondary/40 border border-secondary/60 rounded-lg p-3 focus:border-accent"></div>
+                            <div><label class="block text-sm mb-2">Status</label><select class="w-full bg-secondary/40 border border-secondary/60 rounded-lg p-3 focus:border-accent"><option value="ativo">✅ Ativo</option><option value="pendente">⏳ Pendente</option><option value="bloqueado">❌ Bloqueado</option></select></div>
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-lg transition-all">✅ CADASTRAR REVENDEDOR</button>
+                    </form>
+                </div>
+            </div>
 
-        if(operadora === 'vivo') {
-            configData = JSON.stringify({ "name": "VIVO FREE", "server": serverIP, "payload": "GET / HTTP/1.1[crlf]Host: portal.vivo.com.br[crlf]", "port": "80", "sni": "portal.vivo.com.br" }, null, 2);
-        } else if(operadora === 'claro') {
-            configData = JSON.stringify({ "name": "CLARO FREE", "server": serverIP, "payload": "GET / HTTP/1.1[crlf]Host: m.claro.com.br[crlf]", "port": "80", "sni": "m.claro.com.br" }, null, 2);
-        } else if(operadora === 'tim') {
-            configData = JSON.stringify({ "name": "TIM FREE", "server": serverIP, "payload": "GET / HTTP/1.1[crlf]Host: m.tim.com.br[crlf]", "port": "80", "sni": "m.tim.com.br" }, null, 2);
+            <!-- OUTRAS PÁGINAS VAZIAS -->
+            <div id="pagPedidos" class="conteudo hidden"><h2 class="text-xl font-semibold">Pedidos</h2><p class="text-gray-400">Página de gerenciamento de pedidos.</p></div>
+            <div id="pagServicos" class="conteudo hidden"><h2 class="text-xl font-semibold">Serviços</h2><p class="text-gray-400">Página de gerenciamento de serviços.</p></div>
+            <div id="pagClientes" class="conteudo hidden"><h2 class="text-xl font-semibold">Clientes</h2><p class="text-gray-400">Página de gerenciamento de clientes.</p></div>
+            <div id="pagRecargas" class="conteudo hidden"><h2 class="text-xl font-semibold">Recargas</h2><p class="text-gray-400">Página de recargas de saldo.</p></div>
+            <div id="pagTransacoes" class="conteudo hidden"><h2 class="text-xl font-semibold">Transações</h2><p class="text-gray-400">Histórico de transações financeiras.</p></div>
+            <div id="pagConfig" class="conteudo hidden"><h2 class="text-xl font-semibold">Configurações</h2><p class="text-gray-400">Configurações do sistema.</p></div>
+        </main>
+    </div>
+
+    <script>
+        // Dados de acesso
+        const USUARIO_CORRETO = "admin";
+        const SENHA_CORRETA = "admin123";
+
+        // Login
+        document.getElementById('formLogin').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = document.getElementById('usuario').value;
+            const pass = document.getElementById('senha').value;
+            if(user === USUARIO_CORRETO && pass === SENHA_CORRETA) {
+                trocarPagina('paginaLogin', 'paginaPainel');
+            } else {
+                document.getElementById('erroLogin').classList.remove('hidden');
+                setTimeout(() => document.getElementById('erroLogin').classList.add('hidden'), 3000);
+            }
+        });
+
+        // Navegação
+        function irPara(pagina) {
+            document.querySelectorAll('.conteudo').forEach(el => el.classList.add('hidden'));
+            document.getElementById('pag' + pagina.charAt(0).toUpperCase() + pagina.slice(1)).classList.remove('hidden');
+            document.querySelectorAll('aside button').forEach(btn => btn.classList.remove('bg-accent/20', 'text-white', 'font-medium'));
+            event.target.closest('button').classList.add('bg-accent/20', 'text-white', 'font-medium');
         }
 
-        const element = document.createElement('a');
-        const file = new Blob([configData], {type: 'application/json'});
-        element.href = URL.createObjectURL(file);
-        element.download = filename;
-        document.body.appendChild(element);
-        element.click();
-        document.body.removeChild(element);
-    }
-</script>
+        function trocarPagina(origem, destino) {
+            document.getElementById(origem).classList.remove('ativa');
+            document.getElementById(destino).classList.add('ativa');
+        }
 
+        function sair() {
+            trocarPagina('paginaPainel', 'paginaLogin');
+            document.getElementById('usuario').value = '';
+            document.getElementById('senha').value = '';
+        }
+
+        // Cadastro
+        document.getElementById('formCadastro').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Revendedor cadastrado com sucesso! 🎉');
+            this.reset();
+        });
+    </script>
 </body>
 </html>
